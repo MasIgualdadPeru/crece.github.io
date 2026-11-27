@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab I1 · Tarjetas e impresos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;900&family=Manrope:wght@400;500;600&display=swap');
+
+:root {
+  --pink:   #FF8DF4;
+  --org:    #FDA946;
+  --mint:   #4DDFB8;
+  --body:   #3D3D5B;
+  --gray:   #9898B0;
+  --light:  #F7F7FB;
+  --white:  #FFFFFF;
+  --red:    #FF6B6B;
+  --yellow: #FFD166;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  color: var(--body);
+  background: #EAEAEF;
+  padding: 32px 24px;
+}
+
+/* NAV TABS */
+.nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.tab {
+  font-family: 'Rubik', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--white);
+  color: var(--gray);
+}
+.tab.active { background: var(--body); color: var(--white); border-color: var(--body); }
+.tab:hover:not(.active) { border-color: var(--body); color: var(--body); }
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* PAGE TITLES */
+.page-title {
+  font-family: 'Rubik', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--body);
+  margin-bottom: 6px;
+}
+.page-sub {
+  font-size: 13px;
+  color: var(--gray);
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+/* PRINT HINT */
+.print-hint {
+  background: var(--white);
+  border: 1px dashed var(--org);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--org);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* CARD GRIDS */
+.card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 32px; }
+.card-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 32px; }
+.card-grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; margin-bottom: 32px; }
+
+/* SECTION LABEL */
+.sec-label {
+  font-family: 'Rubik', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(61,61,91,0.1);
+}
+
+/* ─── TARJETA DE ACTOR ─── */
+.actor-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(61,61,91,0.1);
+  page-break-inside: avoid;
+  break-inside: avoid;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+}
+.actor-card .ac-top {
+  padding: 12px 14px 8px;
+  flex: 1;
+}
+.actor-card .ac-name {
+  font-family: 'Rubik', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--body);
+  margin-bottom: 4px;
+}
+.actor-card .ac-role {
+  font-size: 11px;
+  color: var(--gray);
+  line-height: 1.4;
+}
+.actor-card .ac-bottom {
+  padding: 8px 14px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border-top: 1px solid var(--light);
+}
+.actor-card .ac-badge {
+  font-family: 'Rubik', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+.actor-card .ac-pos {
+  font-size: 10px;
+  color: var(--gray);
+  margin-left: auto;
+}
+.actor-card .ac-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gray);
+  margin-left: auto;
+}
+
+/* actor colors */
+.ac-inst .ac-badge { background: rgba(255,141,244,0.12); color: var(--pink); }
+.ac-impl .ac-badge { background: rgba(253,169,70,0.12); color: var(--org); }
+.ac-infl .ac-badge { background: rgba(77,223,184,0.12); color: var(--mint); }
+
+/* ─── TARJETA DE TIPO DE PODER ─── */
+.poder-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 16px 16px 14px;
+  box-shadow: 0 1px 4px rgba(61,61,91,0.1);
+  page-break-inside: avoid;
+  break-inside: avoid;
+  border-top: 4px solid;
+}
+.poder-card.inst { border-color: var(--pink); }
+.poder-card.econ { border-color: var(--org); }
+.poder-card.soc  { border-color: var(--mint); }
+.poder-card.narr { border-color: var(--yellow); }
+.poder-card .pc-tipo {
+  font-family: 'Rubik', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.poder-card.inst .pc-tipo { color: var(--pink); }
+.poder-card.econ .pc-tipo { color: var(--org); }
+.poder-card.soc  .pc-tipo { color: var(--mint); }
+.poder-card.narr .pc-tipo { color: #C8880A; }
+.poder-card .pc-name {
+  font-family: 'Rubik', sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--body);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.poder-card .pc-desc {
+  font-size: 12px;
+  color: var(--gray);
+  line-height: 1.55;
+}
+.poder-card .pc-eg {
+  font-size: 11px;
+  color: var(--body);
+  margin-top: 8px;
+  font-style: italic;
+  line-height: 1.5;
+  padding-top: 8px;
+  border-top: 1px solid var(--light);
+}
+
+/* ─── TARJETA DE POSICIÓN ─── */
+.pos-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 18px 16px;
+  box-shadow: 0 1px 4px rgba(61,61,91,0.1);
+  page-break-inside: avoid;
+  break-inside: avoid;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.pos-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+}
+.dot-verde    { background: var(--mint); }
+.dot-amarillo { background: var(--yellow); }
+.dot-rojo     { background: var(--red); }
+.pos-name {
+  font-family: 'Rubik', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--body);
+}
+.pos-desc { font-size: 12px; color: var(--gray); line-height: 1.5; }
+
+/* ─── TARJETAS DE MECANISMO ─── */
+.mec-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 0;
+  box-shadow: 0 1px 4px rgba(61,61,91,0.1);
+  overflow: hidden;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.mec-card .mc-header {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--light);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.mec-num {
+  font-family: 'Rubik', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--pink);
+  line-height: 1;
+  flex-shrink: 0;
+}
+.mec-card .mc-title {
+  font-family: 'Rubik', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--body);
+  line-height: 1.3;
+  padding-top: 4px;
+}
+.mec-card .mc-body { padding: 12px 16px; }
+.mec-card .mc-pregunta {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--body);
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+.mec-card .mc-si {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--body);
+  padding: 8px 10px;
+  background: rgba(77,223,184,0.08);
+  border-left: 2px solid var(--mint);
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 6px;
+}
+.mec-card .mc-si::before { content: '✓ Conviene: '; font-weight: 700; color: var(--mint); }
+.mec-card .mc-no {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--body);
+  padding: 8px 10px;
+  background: rgba(255,107,107,0.06);
+  border-left: 2px solid var(--red);
+  border-radius: 0 4px 4px 0;
+}
+.mec-card .mc-no::before { content: '✗ No conviene: '; font-weight: 700; color: var(--red); }
+
+/* ─── AGENDA CARDS ─── */
+.agenda-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(61,61,91,0.1);
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.agenda-card .ag-top {
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid var(--light);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ag-badge {
+  font-family: 'Rubik', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+.ag-trans  { background: rgba(255,141,244,0.12); color: var(--pink); }
+.ag-lgbtiq { background: rgba(77,223,184,0.12); color: var(--mint); }
+.ag-ts     { background: rgba(253,169,70,0.12); color: var(--org); }
+.ag-migr   { background: rgba(100,160,255,0.12); color: #4A80EF; }
+.agenda-card .ag-title {
+  font-family: 'Rubik', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--body);
+}
+.agenda-card .ag-body {
+  padding: 10px 14px 12px;
+}
+.agenda-card .ag-desc {
+  font-size: 12px;
+  color: var(--body);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.agenda-card .ag-inst {
+  font-size: 11px;
+  color: var(--gray);
+  font-style: italic;
+}
+.agenda-card .ag-blank {
+  margin-top: 10px;
+  border-top: 1px dashed var(--light);
+  padding-top: 8px;
+  font-size: 11px;
+  color: var(--light);
+}
+.agenda-blank-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(61,61,91,0.1);
+  border: 2px dashed rgba(61,61,91,0.15);
+  padding: 16px 14px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.agenda-blank-card .abl-label {
+  font-family: 'Rubik', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 10px;
+}
+.field {
+  border-bottom: 1px solid var(--light);
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  color: var(--light);
+  min-height: 20px;
+}
+.field-label {
+  font-size: 10px;
+  color: var(--gray);
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+/* ─── FICHA MAPA DE PODER ─── */
+.ficha {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(61,61,91,0.1);
+  overflow: hidden;
+  margin-bottom: 20px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.ficha-header {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ficha-header h2 {
+  font-family: 'Rubik', sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.2;
+}
+.ficha-header .fh-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.65);
+  margin-top: 2px;
+}
+.ficha-meta {
+  padding: 12px 20px;
+  background: var(--light);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  border-bottom: 1px solid rgba(61,61,91,0.07);
+}
+.ficha-meta .fm-field { }
+.ficha-meta .fm-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 3px;
+}
+.ficha-meta .fm-line {
+  border-bottom: 1px solid rgba(61,61,91,0.15);
+  height: 18px;
+}
+.ficha-body { padding: 20px; }
+.ficha-body .fb-label {
+  font-family: 'Rubik', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.ficha-body .fb-inst {
+  font-size: 12px;
+  color: var(--gray);
+  font-style: italic;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+/* mapa de poder table */
+.mapa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+.mapa-table th {
+  font-family: 'Rubik', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 2px solid;
+}
+.mapa-table th.col-actor  { color: var(--body); border-color: var(--body); width: 22%; }
+.mapa-table th.col-tipo   { color: var(--pink); border-color: var(--pink); width: 18%; }
+.mapa-table th.col-pos    { color: var(--body); border-color: var(--body); width: 16%; }
+.mapa-table th.col-zona   { color: var(--org);  border-color: var(--org);  width: 16%; }
+.mapa-table th.col-como   { color: var(--mint); border-color: var(--mint); width: 28%; }
+.mapa-table td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--light);
+  vertical-align: top;
+  line-height: 1.5;
+  color: var(--body);
+}
+.mapa-table tr:nth-child(even) td { background: var(--light); }
+.mapa-table .row-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ruta table */
+.ruta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+.ruta-table th {
+  font-family: 'Rubik', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  text-align: left;
+  background: rgba(77,223,184,0.08);
+  border-bottom: 2px solid var(--mint);
+  color: var(--mint);
+}
+.ruta-table .rt-num {
+  font-family: 'Rubik', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--mint);
+  width: 36px;
+}
+.ruta-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--light);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.ruta-table tr:nth-child(even) td { background: var(--light); }
+
+/* textarea fields */
+.texto-libre {
+  width: 100%;
+  border: 1px solid var(--light);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  color: var(--body);
+  resize: vertical;
+  min-height: 60px;
+  background: var(--light);
+}
+.firma-row {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--light);
+}
+.firma-field {
+  flex: 1;
+}
+.firma-field .fl-label {
+  font-size: 10px;
+  color: var(--gray);
+  font-weight: 600;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.firma-field .fl-line {
+  border-bottom: 1px solid rgba(61,61,91,0.2);
+  height: 20px;
+}
+
+/* print button */
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--body);
+  color: var(--white);
+  font-family: 'Rubik', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 24px;
+}
+.print-btn:hover { opacity: 0.85; }
+
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  body { background: white !important; padding: 0 !important; margin: 0 !important; font-size: 12px; }
+
+  .nav, .print-btn, .print-hint { display: none !important; }
+
+  /* Mostrar todas las secciones en impresión */
+  .section { display: block !important; }
+
+  /* Salto de página entre secciones */
+  .section + .section { page-break-before: always; }
+
+  /* Títulos de sección no se cortan */
+  .page-title, .sec-label { page-break-after: avoid; break-after: avoid; }
+
+  /* ── GRIDS → COLUMNAS FLOTANTES para impresión ── */
+  /* Convertir grids a bloque con columnas CSS que sí respetan cortes */
+  .card-grid-2 {
+    display: block !important;
+    columns: 2 !important;
+    column-gap: 14px !important;
+    margin-bottom: 24px !important;
+  }
+  .card-grid-3 {
+    display: block !important;
+    columns: 3 !important;
+    column-gap: 12px !important;
+    margin-bottom: 24px !important;
+  }
+  .card-grid-4 {
+    display: block !important;
+    columns: 4 !important;
+    column-gap: 10px !important;
+    margin-bottom: 24px !important;
+  }
+
+  /* Tarjetas: no se cortan dentro de una columna */
+  .actor-card,
+  .poder-card,
+  .pos-card,
+  .mec-card,
+  .agenda-card,
+  .agenda-blank-card {
+    display: inline-block !important;
+    width: 100% !important;
+    break-inside: avoid !important;
+    -webkit-column-break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 12px !important;
+    box-shadow: none !important;
+    border: 1px solid #e0e0e8 !important;
+  }
+
+  /* Mecanismo 5 (span 2 columnas) */
+  .mec-card:last-child {
+    column-span: all !important;
+  }
+
+  /* Fichas */
+  .ficha {
+    box-shadow: none !important;
+    border: 1px solid #e0e0e8 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Tablas en fichas */
+  .mapa-table, .ruta-table {
+    break-inside: auto !important;
+  }
+  .mapa-table tr, .ruta-table tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Textareas visibles al imprimir */
+  .texto-libre {
+    background: #f7f7fb !important;
+    border: 1px solid #e0e0e8 !important;
+    min-height: 50px !important;
+  }
+
+  /* Sombras eliminadas */
+  .mec-card, .actor-card, .poder-card, .pos-card { box-shadow: none !important; }
+}
+
+</style>
+</head>
+<body><a href="../../i1.html" style="position:fixed;top:10px;left:10px;z-index:99;background:#2d2a4a;color:#fff;padding:8px 14px;border-radius:999px;font:600 14px Manrope,sans-serif;text-decoration:none;box-shadow:0 2px 8px #0003">← Volver al compendio</a>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="tab active" onclick="show('actores')">Tarjetas de actores</div>
+  <div class="tab" onclick="show('poder')">Tarjetas de poder</div>
+  <div class="tab" onclick="show('agendas')">Tarjetas de agenda</div>
+  <div class="tab" onclick="show('fichas')">Fichas de trabajo</div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- SECCIÓN 1: TARJETAS DE ACTORES         -->
+<!-- ════════════════════════════════════════ -->
+<div class="section active" id="actores">
+  <div class="page-title">Tarjetas de actores</div>
+  <p class="page-sub">Una tarjeta por actor. Las organizaciones las clasifican en el mapa según posición (verde / amarillo / rojo) y tipo de poder. Llevar también 8–10 tarjetas en blanco.</p>
+  <div class="print-hint">🖨 Imprimir en blanco y negro o color · Recortar por la línea de cada tarjeta</div>
+
+  <div style="background:#F0F4FF; border:1px solid #B0C4EF; border-radius:10px; padding:16px 18px; margin-bottom:20px; font-size:13px; line-height:1.65;">
+    <strong style="color:#4A80EF; font-family:'Rubik',sans-serif; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; display:block; margin-bottom:8px;">🖊 Papelógrafo ciudad — preparar antes de llegar</strong>
+    Dibujar en un papelógrafo grande tres zonas paralelas con sus etiquetas. No tiene que ser artístico — basta con tres bandas horizontales:<br>
+    <strong>🛣 AVENIDA</strong> (banda superior, ancha) — Quién decide · poder institucional formal<br>
+    <strong>🚗 CALLE</strong> (banda media) — Quién implementa · mandos medios y ejecutores<br>
+    <strong>🏘 JIRÓN</strong> (banda inferior) — Quién influye · poder social, narrativo y comunitario<br><br>
+    Este papelógrafo queda en la pared durante todo el Lab. Las organizaciones pegan sus tarjetas de actores en la zona correspondiente.
+  </div>
+
+  <div class="sec-label">🛣 Avenida — Quién decide</div>
+  <div class="card-grid-2">
+
+    <div class="actor-card ac-inst">
+      <div class="ac-top">
+        <div class="ac-name">Alcalde/sa distrital</div>
+        <div class="ac-role">Autoridad máxima del municipio distrital. Firma ordenanzas y dirige la gestión local.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Institucional</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-inst">
+      <div class="ac-top">
+        <div class="ac-name">Alcalde/sa provincial</div>
+        <div class="ac-role">Autoridad del municipio provincial. Coordina con distritos y tiene mayor escala de decisión.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Institucional</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-inst">
+      <div class="ac-top">
+        <div class="ac-name">Gerente/a de Desarrollo Social</div>
+        <div class="ac-role">Responsable de las políticas sociales en la municipalidad. Puede impulsar o frenar programas de inclusión.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Institucional</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-inst">
+      <div class="ac-top">
+        <div class="ac-name">Gobernador/a regional</div>
+        <div class="ac-role">Máxima autoridad del gobierno regional. Tiene competencias en salud, educación, trabajo y desarrollo social a nivel regional.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Institucional</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-inst">
+      <div class="ac-top">
+        <div class="ac-name">Gerencia Regional de Desarrollo Social</div>
+        <div class="ac-role">Diseña y ejecuta políticas sociales a nivel regional. Depende del gobierno regional.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Institucional</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-inst">
+      <div class="ac-top">
+        <div class="ac-name">Director/a Regional de Salud (DIRESA / GERESA)</div>
+        <div class="ac-role">Conduce la política de salud regional. Puede emitir directivas de atención para todos los establecimientos de la red.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Institucional</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-inst">
+      <div class="ac-top">
+        <div class="ac-name">Director/a de Red de Salud</div>
+        <div class="ac-role">Coordina los establecimientos de salud de primer y segundo nivel en un ámbito territorial. Implementa directivas de la DIRESA.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Institucional</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-inst">
+      <div class="ac-top">
+        <div class="ac-name">Director/a Regional de la Mujer</div>
+        <div class="ac-role">Responsable de las políticas de género a nivel regional. Puede ser aliada clave para agendas de inclusión.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Institucional</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-inst">
+      <div class="ac-top">
+        <div class="ac-name">Jefe/a de RENIEC regional</div>
+        <div class="ac-role">Responsable del registro civil en la región. Clave para trámites de identidad y cambio de nombre.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Institucional</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-inst">
+      <div class="ac-top">
+        <div class="ac-name">Juez/a civil</div>
+        <div class="ac-role">Resuelve procesos de cambio de nombre y reconocimiento de identidad de género en primera instancia.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Institucional</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sec-label">🚗 Calle — Quién implementa</div>
+  <div class="card-grid-2">
+
+    <div class="actor-card ac-impl">
+      <div class="ac-top">
+        <div class="ac-name">Director/a médico del establecimiento</div>
+        <div class="ac-role">Conduce el establecimiento de salud en la práctica. Puede cambiar cómo se atiende a personas trans aunque la directiva no cambie.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Implementa</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-impl">
+      <div class="ac-top">
+        <div class="ac-name">Personal de triaje / admisión</div>
+        <div class="ac-role">Primer contacto en el establecimiento de salud. Su actitud define la experiencia de atención en la práctica diaria.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Implementa</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-impl">
+      <div class="ac-top">
+        <div class="ac-name">Registrador/a civil de RENIEC</div>
+        <div class="ac-role">Atiende los trámites de identidad en ventanilla. Su criterio en casos límite puede facilitar o bloquear procesos.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Implementa</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-impl">
+      <div class="ac-top">
+        <div class="ac-name">Comisario/a de la PNP local</div>
+        <div class="ac-role">Conduce la comisaría del distrito. Define el protocolo de atención a denuncias y los operativos de fiscalización en el territorio.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Implementa</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-impl">
+      <div class="ac-top">
+        <div class="ac-name">Responsable de salud sexual en la red</div>
+        <div class="ac-role">Coordina los servicios de salud sexual y reproductiva en la red. Puede facilitar el acceso a pruebas, profilaxis y consejería.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Implementa</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-impl">
+      <div class="ac-top">
+        <div class="ac-name">Regidor/a del concejo municipal</div>
+        <div class="ac-role">Vota en el concejo municipal para aprobar o rechazar ordenanzas. Un regidor aliado puede presentar propuestas de la organización.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Implementa</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-impl">
+      <div class="ac-top">
+        <div class="ac-name">Funcionario/a de mesa de partes</div>
+        <div class="ac-role">Recibe y registra las peticiones formales. El cargo de recepción que emite es clave para el seguimiento y la evidencia documental.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Implementa</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sec-label">🏘 Jirón — Quién influye</div>
+  <div class="card-grid-2">
+
+    <div class="actor-card ac-infl">
+      <div class="ac-top">
+        <div class="ac-name">Defensoría del Pueblo (oficina regional)</div>
+        <div class="ac-role">Supervisa el cumplimiento de derechos. Puede emitir informes e intervenir ante instituciones que violan derechos.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Influye</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-infl">
+      <div class="ac-top">
+        <div class="ac-name">Congresista/s de la región</div>
+        <div class="ac-role">Representa el territorio en el Congreso. Puede ejercer presión política sobre ministerios y autoridades regionales, y puede legislar.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Influye</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-infl">
+      <div class="ac-top">
+        <div class="ac-name">Consejero/a regional</div>
+        <div class="ac-role">Integra el Consejo Regional. Puede fiscalizar al gobierno regional y promover acuerdos en favor de la agenda.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Influye</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-infl">
+      <div class="ac-top">
+        <div class="ac-name">Mesa de Concertación Local (MCLCP)</div>
+        <div class="ac-role">Espacio de diálogo entre sociedad civil y Estado. Puede respaldar demandas y amplificar la agenda ante autoridades.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Influye</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-infl">
+      <div class="ac-top">
+        <div class="ac-name">ONGs nacionales con presencia regional</div>
+        <div class="ac-role">Tienen acceso a autoridades, financiamiento y capacidad técnica. Pueden ser aliadas o pueden capturar la agenda.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Influye</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-infl">
+      <div class="ac-top">
+        <div class="ac-name">Cooperantes (OPS/OMS, UNFPA)</div>
+        <div class="ac-role">Financian programas y tienen influencia técnica sobre ministerios y gobiernos regionales. Pueden respaldar o frenar agendas.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Influye</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-infl">
+      <div class="ac-top">
+        <div class="ac-name">Medios locales (radio, prensa regional)</div>
+        <div class="ac-role">Construyen la opinión pública local. Un reportaje puede presionar a autoridades que no responden a demandas directas.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Narrativo</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-infl">
+      <div class="ac-top">
+        <div class="ac-name">Influencers / TikTokers del territorio</div>
+        <div class="ac-role">Llegan a audiencias masivas locales. Son más accesibles que una figura pública tradicional y pueden amplificar una demanda rápidamente.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Narrativo</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-infl">
+      <div class="ac-top">
+        <div class="ac-name">Líderes religiosos con llegada comunitaria</div>
+        <div class="ac-role">Tienen legitimidad social en la comunidad. Pueden ser aliados inesperados en temas de salud o vivienda, o bloqueadores activos en otros.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Social</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-infl">
+      <div class="ac-top">
+        <div class="ac-name">Colegios profesionales (médicos, abogados)</div>
+        <div class="ac-role">Tienen voz técnica reconocida. Un pronunciamiento del colegio médico puede respaldar una directiva de salud para personas trans.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Social</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-infl">
+      <div class="ac-top">
+        <div class="ac-name">Organizaciones aliadas de DDHH en la región</div>
+        <div class="ac-role">Comparten agenda y pueden sumar masa crítica, visibilidad y acceso a instancias donde la OBC aún no llega.</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge">Social</span>
+        <span class="ac-pos">¿Aliado · Neutro · Bloqueador?</span>
+      </div>
+    </div>
+
+    <div class="actor-card ac-infl" style="border:2px dashed rgba(61,61,91,0.15);">
+      <div class="ac-top">
+        <div class="ac-name" style="color:var(--gray);">Actor del territorio</div>
+        <div class="ac-role" style="color:var(--light);">· · · · · · · · · · · · · · · · · · · · · · ·</div>
+      </div>
+      <div class="ac-bottom">
+        <span class="ac-badge" style="background:var(--light); color:var(--gray);">En blanco</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- SECCIÓN 2: TARJETAS DE PODER           -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="poder">
+  <div class="page-title">Tarjetas de tipo de poder</div>
+  <p class="page-sub">Una tarjeta por tipo de poder. Se pegan sobre las tarjetas de actores para indicar qué tipo de poder ejerce cada actor. Cada tipo puede aparecer en cualquier nivel — avenida, calle o jirón.</p>
+  <div class="print-hint">🖨 Imprimir · Recortar · Pegar sobre la tarjeta del actor correspondiente</div>
+
+  <div class="card-grid-2">
+    <div class="poder-card inst">
+      <div class="pc-tipo">Poder institucional</div>
+      <div class="pc-name">Decide</div>
+      <div class="pc-desc">Tiene autoridad formal para tomar decisiones que obligan a todos: firmar una ordenanza, emitir una directiva, aprobar un protocolo.</div>
+      <div class="pc-eg">Ej: alcalde, directora regional de salud, gobernador regional</div>
+    </div>
+    <div class="poder-card econ">
+      <div class="pc-tipo">Poder económico</div>
+      <div class="pc-name">Financia o bloquea</div>
+      <div class="pc-desc">Controla recursos o financiamiento. Puede habilitar o impedir que una agenda avance al decidir sobre presupuestos o fondos.</div>
+      <div class="pc-eg">Ej: cooperante internacional, congresista que presiona políticamente al ministerio</div>
+    </div>
+    <div class="poder-card soc">
+      <div class="pc-tipo">Poder social</div>
+      <div class="pc-name">Legitima o silencia</div>
+      <div class="pc-desc">Tiene legitimidad dentro de una comunidad o movimiento. Su apoyo o rechazo mueve a otros actores y a la opinión pública local.</div>
+      <div class="pc-eg">Ej: líder religioso, organización aliada, colegio profesional</div>
+    </div>
+    <div class="poder-card narr">
+      <div class="pc-tipo">Poder narrativo</div>
+      <div class="pc-name">Cuenta o calla</div>
+      <div class="pc-desc">Controla cómo se cuenta el problema en medios, redes o la opinión pública. Puede amplificar o invisibilizar una demanda.</div>
+      <div class="pc-eg">Ej: periodista local, influencer de TikTok, portal de noticias regional</div>
+    </div>
+  </div>
+
+  <div class="sec-label">Tarjetas de posición</div>
+  <div class="card-grid-3">
+    <div class="pos-card">
+      <div class="pos-dot dot-verde"></div>
+      <div class="pos-name">Aliado</div>
+      <div class="pos-desc">Comparte la agenda o puede ser convencido. Es una puerta abierta.</div>
+    </div>
+    <div class="pos-card">
+      <div class="pos-dot dot-amarillo"></div>
+      <div class="pos-name">Neutro / incierto</div>
+      <div class="pos-desc">No tiene posición definida. Puede moverse con la estrategia correcta.</div>
+    </div>
+    <div class="pos-card">
+      <div class="pos-dot dot-rojo"></div>
+      <div class="pos-name">Bloqueador</div>
+      <div class="pos-desc">Se opone activamente o no tiene voluntad política de avanzar.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- SECCIÓN 3: TARJETAS DE AGENDA          -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="agendas">
+  <div class="page-title">Tarjetas de agenda</div>
+  <p class="page-sub">Trece opciones de agenda local — personas trans, LGBTIQ+, trabajadoras sexuales y personas migrantes. Cada organización elige la suya o elabora la propia con la tarjeta en blanco.</p>
+  <div class="print-hint">🖨 Imprimir y distribuir una tarjeta por organización al inicio del Bloque 1</div>
+
+  <div class="card-grid-2">
+
+    <div class="agenda-card">
+      <div class="ag-top">
+        <span class="ag-badge ag-trans">Personas trans</span>
+        <span class="agenda-card .ag-title" style="font-family:'Rubik',sans-serif; font-size:12px; font-weight:700; color:var(--body);">Salud — atención sin discriminación</span>
+      </div>
+      <div class="ag-body">
+        <p class="ag-desc">Que la red de salud o DIRESA implemente un protocolo de atención sin discriminación para personas trans: uso del nombre social, acceso sin requisa humillante y capacitación obligatoria al personal de admisión y triaje.</p>
+        <p class="ag-inst">→ Institución: Red de salud / DIRESA · Nivel: Regional</p>
+      </div>
+    </div>
+
+    <div class="agenda-card">
+      <div class="ag-top">
+        <span class="ag-badge ag-trans">Personas trans</span>
+        <span class="agenda-card .ag-title" style="font-family:'Rubik',sans-serif; font-size:12px; font-weight:700; color:var(--body);">Salud — reafirmación de género</span>
+      </div>
+      <div class="ag-body">
+        <p class="ag-desc">Que la DIRESA o GERESA emita una directiva que establezca el acceso a consejería, acompañamiento y tratamientos de reafirmación de género para personas trans en los establecimientos de la red pública.</p>
+        <p class="ag-inst">→ Institución: DIRESA / GERESA · Nivel: Regional</p>
+      </div>
+    </div>
+
+    <div class="agenda-card">
+      <div class="ag-top">
+        <span class="ag-badge ag-trans">Personas trans</span>
+        <span class="agenda-card .ag-title" style="font-family:'Rubik',sans-serif; font-size:12px; font-weight:700; color:var(--body);">Municipio — no discriminación</span>
+      </div>
+      <div class="ag-body">
+        <p class="ag-desc">Que el municipio distrital apruebe una ordenanza que prohíba la discriminación por identidad de género en servicios municipales y establecimientos comerciales del distrito, con mecanismo de denuncia.</p>
+        <p class="ag-inst">→ Institución: Municipalidad distrital · Nivel: Local</p>
+      </div>
+    </div>
+
+    <div class="agenda-card">
+      <div class="ag-top">
+        <span class="ag-badge ag-lgbtiq">LGBTIQ+</span>
+        <span class="agenda-card .ag-title" style="font-family:'Rubik',sans-serif; font-size:12px; font-weight:700; color:var(--body);">Convivencia y seguridad</span>
+      </div>
+      <div class="ag-body">
+        <p class="ag-desc">Que la municipalidad provincial apruebe una ordenanza de convivencia inclusiva que reconozca la diversidad sexual e identidad de género como principios del gobierno local y establezca un protocolo de atención para casos de discriminación.</p>
+        <p class="ag-inst">→ Institución: Municipalidad provincial · Nivel: Local</p>
+      </div>
+    </div>
+
+    <div class="agenda-card">
+      <div class="ag-top">
+        <span class="ag-badge ag-lgbtiq">LGBTIQ+</span>
+        <span class="agenda-card .ag-title" style="font-family:'Rubik',sans-serif; font-size:12px; font-weight:700; color:var(--body);">Empleo y trabajo</span>
+      </div>
+      <div class="ag-body">
+        <p class="ag-desc">Que el gobierno regional emita una directiva que garantice el acceso a programas de empleo y capacitación laboral sin discriminación por orientación sexual o identidad de género.</p>
+        <p class="ag-inst">→ Institución: Gobierno regional · Nivel: Regional</p>
+      </div>
+    </div>
+
+    <div class="agenda-card">
+      <div class="ag-top">
+        <span class="ag-badge ag-lgbtiq">LGBTIQ+</span>
+        <span class="agenda-card .ag-title" style="font-family:'Rubik',sans-serif; font-size:12px; font-weight:700; color:var(--body);">Educación</span>
+      </div>
+      <div class="ag-body">
+        <p class="ag-desc">Que la UGEL o Dirección Regional de Educación emita una directiva que garantice el acceso de estudiantes LGBTIQ+ a instituciones educativas sin discriminación ni expulsión por razones de identidad de género u orientación sexual.</p>
+        <p class="ag-inst">→ Institución: UGEL / DREL · Nivel: Regional</p>
+      </div>
+    </div>
+
+    <div class="agenda-card">
+      <div class="ag-top">
+        <span class="ag-badge ag-ts">Trabajadoras sexuales</span>
+        <span class="agenda-card .ag-title" style="font-family:'Rubik',sans-serif; font-size:12px; font-weight:700; color:var(--body);">Salud — atención integral</span>
+      </div>
+      <div class="ag-body">
+        <p class="ag-desc">Que los establecimientos de salud implementen el protocolo de atención integral a trabajadoras sexuales: acceso a pruebas de ITS, profilaxis, consejería y atención sin exigencia de carné sanitario para otros servicios.</p>
+        <p class="ag-inst">→ Institución: Red de salud / centro de salud · Nivel: Local</p>
+      </div>
+    </div>
+
+    <div class="agenda-card">
+      <div class="ag-top">
+        <span class="ag-badge ag-ts">Trabajadoras sexuales</span>
+        <span class="agenda-card .ag-title" style="font-family:'Rubik',sans-serif; font-size:12px; font-weight:700; color:var(--body);">Seguridad — acceso a justicia</span>
+      </div>
+      <div class="ag-body">
+        <p class="ag-desc">Que la comisaría del distrito implemente un protocolo de atención a trabajadoras sexuales víctimas de violencia que garantice la recepción de denuncias sin criminalización ni revictimización.</p>
+        <p class="ag-inst">→ Institución: Comisaría PNP · Nivel: Local</p>
+      </div>
+    </div>
+
+    <div class="agenda-card">
+      <div class="ag-top">
+        <span class="ag-badge ag-ts">Trabajadoras sexuales</span>
+        <span class="agenda-card .ag-title" style="font-family:'Rubik',sans-serif; font-size:12px; font-weight:700; color:var(--body);">Espacio público</span>
+      </div>
+      <div class="ag-body">
+        <p class="ag-desc">Que la municipalidad garantice que los operativos de fiscalización en espacio público no incluyan detenciones arbitrarias, requisas ni hostigamiento dirigidos a trabajadoras sexuales.</p>
+        <p class="ag-inst">→ Institución: Municipalidad distrital · Nivel: Local</p>
+      </div>
+    </div>
+
+    <div class="agenda-card">
+      <div class="ag-top">
+        <span class="ag-badge" style="background:rgba(61,61,91,0.08); color:var(--body);">Trans + Trab. sexuales</span>
+        <span class="agenda-card .ag-title" style="font-family:'Rubik',sans-serif; font-size:12px; font-weight:700; color:var(--body);">Vivienda digna</span>
+      </div>
+      <div class="ag-body">
+        <p class="ag-desc">Que el gobierno local o regional incluya a mujeres trans y trabajadoras sexuales como población prioritaria en programas de acceso a vivienda digna, con criterios que no discriminen por identidad de género ni actividad laboral.</p>
+        <p class="ag-inst">→ Institución: Gobierno regional / municipalidad · Nivel: Local o regional</p>
+      </div>
+    </div>
+
+    <div class="agenda-card">
+      <div class="ag-top">
+        <span class="ag-badge" style="background:rgba(100,160,255,0.12); color:#4A80EF;">Personas migrantes</span>
+        <span class="agenda-card .ag-title" style="font-family:'Rubik',sans-serif; font-size:12px; font-weight:700; color:var(--body);">Salud sin discriminación</span>
+      </div>
+      <div class="ag-body">
+        <p class="ag-desc">Que los establecimientos de la red garanticen atención sin discriminación por nacionalidad ni situación migratoria, con acceso a prevención, emergencias y salud sexual sin exigencia de documentos que las personas migrantes no pueden presentar.</p>
+        <p class="ag-inst">→ Institución: Red de salud / DIRESA · Nivel: Local o regional</p>
+      </div>
+    </div>
+
+    <div class="agenda-card">
+      <div class="ag-top">
+        <span class="ag-badge" style="background:rgba(100,160,255,0.12); color:#4A80EF;">Personas migrantes</span>
+        <span class="agenda-card .ag-title" style="font-family:'Rubik',sans-serif; font-size:12px; font-weight:700; color:var(--body);">Acceso a servicios municipales</span>
+      </div>
+      <div class="ag-body">
+        <p class="ag-desc">Que la municipalidad garantice el acceso de personas migrantes a servicios municipales básicos —programas sociales, comedores, centros de atención— sin discriminación por nacionalidad ni barreras documentales.</p>
+        <p class="ag-inst">→ Institución: Municipalidad distrital · Nivel: Local</p>
+      </div>
+    </div>
+
+    <div class="agenda-card">
+      <div class="ag-top">
+        <span class="ag-badge" style="background:rgba(100,160,255,0.12); color:#4A80EF;">Personas migrantes</span>
+        <span class="agenda-card .ag-title" style="font-family:'Rubik',sans-serif; font-size:12px; font-weight:700; color:var(--body);">Seguridad y no criminalización</span>
+      </div>
+      <div class="ag-body">
+        <p class="ag-desc">Que la comisaría garantice el acceso de personas migrantes a denunciar delitos y violencia sin que su situación migratoria sea usada como factor de criminalización o desincentivo para acercarse a las autoridades.</p>
+        <p class="ag-inst">→ Institución: Comisaría PNP · Nivel: Local</p>
+      </div>
+    </div>
+
+    <!-- TARJETA EN BLANCO -->
+    <div class="agenda-blank-card">
+      <div class="abl-label">Nuestra agenda — elabora la tuya</div>
+      <div class="field-label">Queremos que:</div>
+      <div class="field" style="min-height:40px;"></div>
+      <div class="field-label">Institución responsable:</div>
+      <div class="field"></div>
+      <div class="field-label">Para quién:</div>
+      <div class="field"></div>
+      <div class="field-label">Nivel (local / regional):</div>
+      <div class="field"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- SECCIÓN 4: FICHAS DE TRABAJO           -->
+<!-- ════════════════════════════════════════ -->
+<div class="section" id="fichas">
+  <div class="page-title">Fichas de trabajo</div>
+  <p class="page-sub">Una ficha por organización. Las secciones 1, 2 y 3 se trabajan en sesión. Las secciones 4 y 5 se completan durante la semana. Forma parte del portafolio CRECE+.</p>
+  <div class="print-hint">🖨 Imprimir una por organización · Trabajar en sesión · Fotografiar al finalizar</div>
+
+  <!-- FICHA 1: AGENDA Y MAPA -->
+  <div class="ficha">
+    <div class="ficha-header" style="background:var(--pink);">
+      <div>
+        <h2>Mapa de poder y agenda política</h2>
+        <div class="fh-sub">Lab I1 · El poder tiene dirección · Laboratorios CRECE+</div>
+      </div>
+    </div>
+    <div class="ficha-meta">
+      <div class="fm-field">
+        <div class="fm-label">Organización</div>
+        <div class="fm-line"></div>
+      </div>
+      <div class="fm-field">
+        <div class="fm-label">Región</div>
+        <div class="fm-line"></div>
+      </div>
+      <div class="fm-field">
+        <div class="fm-label">Fecha</div>
+        <div class="fm-line"></div>
+      </div>
+    </div>
+    <div class="ficha-body">
+
+      <!-- SECCIÓN 1 -->
+      <div class="fb-label" style="color:var(--pink);">1. Nuestra agenda</div>
+      <p class="fb-inst">¿Qué cambio concreto busca lograr tu organización? Sé lo más específica posible.</p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+        <div>
+          <div class="field-label">Queremos que:</div>
+          <textarea class="texto-libre" placeholder="Escribe aquí qué cambio concreto buscan..."></textarea>
+        </div>
+        <div>
+          <div class="field-label">En esta institución:</div>
+          <textarea class="texto-libre" placeholder="¿Qué municipalidad, red de salud, DIRESA...?"></textarea>
+          <div class="field-label" style="margin-top:8px;">Para esta población:</div>
+          <textarea class="texto-libre" style="min-height:40px;" placeholder="¿Para quién exactamente?"></textarea>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 2 -->
+      <div class="fb-label" style="color:var(--mint); margin-top:20px;">2. Nuestro mapa de poder</div>
+      <p class="fb-inst">Traslada aquí los actores que identificaste con las tarjetas. Agrega los que falten.</p>
+
+      <table class="mapa-table">
+        <thead>
+          <tr>
+            <th class="col-actor">Actor</th>
+            <th class="col-tipo">Tipo de poder</th>
+            <th class="col-pos">Posición</th>
+            <th class="col-zona">Avenida / Calle / Jirón</th>
+            <th class="col-como">¿Cómo llegamos / qué necesita para moverse?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="row-label">🛣 Avenida</div><div style="font-size:10px;color:var(--gray);">Quien decide</div><br></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><div class="row-label">🚗 Calle</div><div style="font-size:10px;color:var(--gray);">Quien implementa</div><br></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><div class="row-label">🏘 Jirón</div><div style="font-size:10px;color:var(--gray);">Aliado / poder social</div><br></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><div class="row-label">🚫 Bloqueador</div><div style="font-size:10px;color:var(--gray);">(cualquier nivel)</div><br></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><div class="row-label">📢 Narrativo / social</div><div style="font-size:10px;color:var(--gray);">(puede ser jirón o calle)</div><br></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- SECCIÓN 3 -->
+      <div class="fb-label" style="color:var(--org); margin-top:20px;">3. Nuestra ruta de incidencia</div>
+      <p class="fb-inst">¿Qué pasos vamos a dar, en qué orden? ¿Qué actores hay que mover y cómo llegamos hasta ellos?</p>
+
+      <table class="ruta-table">
+        <thead>
+          <tr>
+            <th style="width:36px;"></th>
+            <th>Actor al que apunta</th>
+            <th>Mecanismo</th>
+            <th>Acción concreta</th>
+            <th>Fecha tentativa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rt-num">1</td>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td class="rt-num">2</td>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td class="rt-num">3</td>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- SECCIÓN 4 (tarea) -->
+      <div style="background:var(--light); border-radius:8px; padding:14px 16px; margin-top:8px;">
+        <div class="fb-label" style="color:var(--gray); font-size:10px;">4 y 5 — Completa esta semana</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px;">
+          <div>
+            <div class="field-label">¿Por qué elegimos esta ruta?</div>
+            <textarea class="texto-libre" style="background:var(--white);" placeholder="¿Qué hace que sea viable en nuestro contexto político actual?"></textarea>
+          </div>
+          <div>
+            <div class="field-label">Plan B — si el primer paso se bloquea</div>
+            <textarea class="texto-libre" style="background:var(--white);" placeholder="¿Cuál sería la ruta alternativa?"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="firma-row">
+        <div class="firma-field">
+          <div class="fl-label">Firma</div>
+          <div class="fl-line"></div>
+        </div>
+        <div class="firma-field">
+          <div class="fl-label">Firma</div>
+          <div class="fl-line"></div>
+        </div>
+        <div class="firma-field" style="flex:2;">
+          <div class="fl-label">Entregada a facilitadora el:</div>
+          <div class="fl-line"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /fichas -->
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
